@@ -1,0 +1,60 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>RecruitUp — Select Profile</title>
+    <link rel="stylesheet" href="talentsearchpage.css">
+    <link rel="icon" type="image/png" href="skillsredlogo.png">
+</head>
+<body>
+
+    <header class="navigationbar">
+        <div class="logo">
+            <img src="skillsredlogo.png" alt="logo" class="logo-icon">
+            <span>RecruitUp</span>
+        </div>
+    </header>
+
+    <div class="selector-page">
+        <h1 class="selector-title">Who are you?</h1>
+        <p class="selector-subtitle">
+            Select your profile to continue to your dashboard
+        </p>
+
+        <div id="loadingMessage" class="loading-message">
+            Loading users...
+        </div>
+
+        <div id="errorMessage" class="error-message" style="display:none;">
+            Could not connect to backend. Make sure Spring Boot 
+            is running on port 8080.
+        </div>
+
+        <p class="section-label" id="jobseekerLabel" style="display:none;">
+            Jobseekers
+        </p>
+        <div class="user-grid" id="jobseekerGrid"></div>
+
+        <p class="section-label" id="recruiterLabel" style="display:none;">
+           Recruiters
+        </p>
+        <div class="user-grid" id="recruiterGrid"></div>
+    </div>
+
+    <script src="index.js"></script>
+</body>
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>startup2</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+
+</html>

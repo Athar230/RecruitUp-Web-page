@@ -1,0 +1,74 @@
+body {
+  font-family: Arial, sans-serif;
+  background: #fafafa;
+  margin: 0;
+}
+
+.container {
+  max-width: 420px;
+  margin: 60px auto;
+  background: #ffffff;
+  padding: 40px;
+  border-radius: 12px;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.1);
+}
+
+h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #b53226;
+}
+
+label {
+  display: block;
+  margin: 12px 0 6px;
+  font-weight: bold;
+}
+
+input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+
+button {
+  width: 100%;
+  padding: 14px;
+  background: #e4b663;
+  border: 0;
+  border-radius: 8px;
+  margin-top: 22px;
+  font-weight: bold;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+
+.switch {
+  text-align: center;
+  margin-top: 18px;
+}
+
+a {
+  color: #b53226;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.remember-container {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 15px;
+  margin-bottom: 20px;
+}
+.switch {
+  margin-bottom: 15px;
+}
+
+.forgot-password {
+  margin-top: 10px;
+  display: block;
+}
+

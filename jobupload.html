@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Job Ad Upload — RecruitUp</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --red: #b53226;
+      --gold: #e4b663;
+      --dark: #1a1a1a;
+      --light: #fafafa;
+      --card: #ffffff;
+      --border: #ebebeb;
+      --success: #2d6a4f;
+      --success-bg: #d8f3dc;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--light);
+      color: var(--dark);
+      min-height: 100vh;
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 40px;
+      background: white;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      font-family: 'Syne', sans-serif;
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--red);
+      text-decoration: none;
+    }
+
+    .nav-links a {
+      margin-left: 24px;
+      text-decoration: none;
+      color: #444;
+      font-weight: 500;
+      font-size: 14px;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--red); }
+
+    .nav-links .btn-nav {
+      padding: 8px 18px;
+      border: 2px solid var(--red);
+      border-radius: 8px;
+      color: var(--red);
+      font-weight: 600;
+    }
+
+    .page-header {
+      background: linear-gradient(135deg, #1a1a1a 0%, #2d1a18 100%);
+      padding: 60px 40px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .page-header::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(180,50,38,0.15) 0%, transparent 60%);
+      animation: pulse 4s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 0.5; }
+      50% { transform: scale(1.1); opacity: 1; }
+    }
+
+    .page-header h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: 42px;
+      font-weight: 800;
+      color: white;
+      position: relative;
+      z-index: 1;
+    }
+
+    .page-header h1 span { color: var(--gold); }
+
+    .page-header p {
+      color: rgba(255,255,255,0.65);
+      margin-top: 12px;
+      font-size: 16px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .main {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 50px 24px;
+    }
+
+    .steps {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0;
+      margin-bottom: 50px;
+    }
+
+    .step {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .step-num {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--border);
+      color: #999;
+      font-weight: 700;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s;
+      font-family: 'Syne', sans-serif;
+    }
+
+    .step-label {
+      font-size: 13px;
+      font-weight: 500;
+      color: #999;
+      transition: all 0.3s;
+    }
+
+    .step.active .step-num {
+      background: var(--red);
+      color: white;
+    }
+
+    .step.active .step-label { color: var(--dark); font-weight: 600; }
+
+    .step.done .step-num {
+      background: var(--success);
+      color: white;
+    }
+
+    .step-line {
+      width: 60px;
+      height: 2px;
+      background: var(--border);
+      margin: 0 8px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 36px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.07);
+      margin-bottom: 24px;
+      border: 1px solid var(--border);
+      animation: fadeIn 0.4s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--dark);
+    }
+
+    .card-subtitle {
+      font-size: 14px;
+      color: #888;
+      margin-bottom: 24px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      font-size: 13px;
+      font-weight: 600;
+      color: #555;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      padding: 12px 16px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      color: var(--dark);
+      background: #fafafa;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      outline: none;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: var(--red);
+      box-shadow: 0 0 0 3px rgba(181,50,38,0.08);
+      background: white;
+    }
+
+    .form-group textarea {
+      min-height: 220px;
+      resize: vertical;
+      line-height: 1.6;
+    }
+
+    .textarea-hint {
+      font-size: 12px;
+      color: #aaa;
+      margin-top: 4px;
+    }
+
+    .btn-primary {
+      padding: 14px 32px;
+      background: var(--red);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-family: 'Syne', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-primary:hover {
+      background: #9a2a1f;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 14px rgba(181,50,38,0.3);
+    }
+
+    .btn-primary:disabled {
+      background: #ccc;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .btn-secondary {
+      padding: 12px 24px;
+      background: transparent;
+      color: var(--red);
+      border: 2px solid var(--red);
+      border-radius: 10px;
+      font-family: 'Syne', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-secondary:hover {
+      background: var(--red);
+      color: white;
+    }
+
+    .btn-gold {
+      padding: 14px 32px;
+      background: var(--gold);
+      color: var(--dark);
+      border: none;
+      border-radius: 10px;
+      font-family: 'Syne', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-gold:hover {
+      background: #d4a050;
+      transform: translateY(-1px);
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 12px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+
+    .extracted-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .extracted-box {
+      background: #fafafa;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+    }
+
+    .extracted-box.full-width {
+      grid-column: 1 / -1;
+    }
+
+    .extracted-box h4 {
+      font-family: 'Syne', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .extracted-box h4.red { color: var(--red); }
+    .extracted-box h4.gold { color: #b8861a; }
+    .extracted-box h4.green { color: var(--success); }
+
+    .extracted-box ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .extracted-box ul li {
+      font-size: 13px;
+      color: #444;
+      padding: 5px 0;
+      border-bottom: 1px solid #f0f0f0;
+      line-height: 1.5;
+    }
+
+    .extracted-box ul li:last-child { border-bottom: none; }
+
+    .empty-text {
+      font-size: 13px;
+      color: #bbb;
+      font-style: italic;
+    }
+
+    .checklist-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .score-badge {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: var(--dark);
+      color: white;
+      padding: 12px 20px;
+      border-radius: 12px;
+      min-width: 90px;
+    }
+
+    .score-badge .score-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    .score-badge .score-label {
+      font-size: 11px;
+      color: rgba(255,255,255,0.6);
+      margin-top: 2px;
+    }
+
+    .progress-bar-wrap {
+      background: var(--border);
+      border-radius: 99px;
+      height: 8px;
+      margin-bottom: 24px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--red), var(--gold));
+      border-radius: 99px;
+      transition: width 0.5s ease;
+    }
+
+    .checklist-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .checklist-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px 16px;
+      background: #fafafa;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s;
+      user-select: none;
+    }
+
+    .checklist-item:hover {
+      border-color: var(--red);
+      background: #fff5f5;
+    }
+
+    .checklist-item.checked {
+      background: var(--success-bg);
+      border-color: #52b788;
+    }
+
+    .checklist-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--success);
+      cursor: pointer;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .checklist-item span {
+      font-size: 14px;
+      color: #333;
+      line-height: 1.5;
+    }
+
+    .checklist-item.checked span {
+      color: var(--success);
+      font-weight: 500;
+    }
+
+    .msg {
+      padding: 14px 18px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 500;
+      margin-bottom: 16px;
+      display: none;
+    }
+
+    .msg.success {
+      background: var(--success-bg);
+      color: var(--success);
+      border: 1px solid #95d5b2;
+      display: block;
+    }
+
+    .msg.error {
+      background: #fce4e4;
+      color: #8b1a1a;
+      border: 1px solid #f5a5a5;
+      display: block;
+    }
+
+    .msg.info {
+      background: #e8f4fd;
+      color: #1a5f7a;
+      border: 1px solid #a8d8ea;
+      display: block;
+    }
+
+    .spinner {
+      display: inline-block;
+      width: 16px;
+      height: 16px;
+      border: 2px solid rgba(255,255,255,0.4);
+      border-top-color: white;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .hidden { display: none !important; }
+
+    .divider {
+      border: none;
+      border-top: 1.5px solid var(--border);
+      margin: 28px 0;
+    }
+
+    @media (max-width: 600px) {
+      .form-row { grid-template-columns: 1fr; }
+      .extracted-grid { grid-template-columns: 1fr; }
+      .page-header h1 { font-size: 28px; }
+      .nav { padding: 14px 20px; }
+      .main { padding: 30px 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="nav">
+    <a href="index.html" class="logo">RecruitUp</a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="jobupload.html" class="btn-nav">Job Readiness</a>
+      <a href="#" id="nav-logout" onclick="logout()">Logout</a>
+    </div>
+  </header>
+
+  <div class="page-header">
+    <h1>Job Ad <span>Readiness Roadmap</span></h1>
+    <p>Paste a job ad, we'll extract what's needed, and you tick what you already have.</p>
+  </div>
+
+  <div class="main">
+
+    <div class="steps">
+      <div class="step active" id="step-1">
+        <div class="step-num">1</div>
+        <div class="step-label">Job Details</div>
+      </div>
+      <div class="step-line"></div>
+      <div class="step" id="step-2">
+        <div class="step-num">2</div>
+        <div class="step-label">Review Extract</div>
+      </div>
+      <div class="step-line"></div>
+      <div class="step" id="step-3">
+        <div class="step-num">3</div>
+        <div class="step-label">Readiness Check</div>
+      </div>
+    </div>
+
+    <div id="section-upload" class="card">
+      <div class="card-title">📋 Paste Your Job Ad</div>
+      <div class="card-subtitle">Fill in the job details and paste the full job description below</div>
+
+      <div id="upload-msg" class="msg"></div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Job Title *</label>
+          <input type="text" id="job-title" placeholder="e.g. Junior Java Developer">
+        </div>
+        <div class="form-group">
+          <label>Company *</label>
+          <input type="text" id="job-company" placeholder="e.g. Google">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Location</label>
+          <input type="text" id="job-location" placeholder="e.g. London, UK">
+        </div>
+        <div class="form-group">
+          <label>Salary</label>
+          <input type="text" id="job-salary" placeholder="e.g. £35,000 - £45,000">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Full Job Ad Text *</label>
+        <textarea id="job-rawtext" placeholder="Paste the full job advertisement here...
+
+Example:
+Responsibilities:
+- Build REST APIs using Spring Boot
+- Write unit tests
+
+Requirements:
+- 1+ years Java experience
+- Knowledge of Spring Boot
+- SQL database experience
+
+Nice to have:
+- Docker experience
+- AWS knowledge"></textarea>
+        <div class="textarea-hint">💡 Include sections like Responsibilities, Requirements, Nice to have for best results</div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn-primary" id="btn-parse" onclick="parseJobAd()">
+          ✨ Extract & Preview
+        </button>
+      </div>
+    </div>
+
+    <div id="section-preview" class="card hidden">
+      <div class="card-title">🔍 Extracted Sections</div>
+      <div class="card-subtitle">Here's what we found in your job ad — review before saving</div>
+
+      <div id="preview-msg" class="msg"></div>
+
+      <div class="extracted-grid">
+        <div class="extracted-box">
+          <h4 class="red">🎯 Requirements</h4>
+          <ul id="preview-requirements"><li class="empty-text">Nothing extracted</li></ul>
+        </div>
+        <div class="extracted-box">
+          <h4 class="gold">⭐ Nice to Have</h4>
+          <ul id="preview-nicetohave"><li class="empty-text">Nothing extracted</li></ul>
+        </div>
+        <div class="extracted-box full-width">
+          <h4 class="green">📌 Responsibilities</h4>
+          <ul id="preview-responsibilities"><li class="empty-text">Nothing extracted</li></ul>
+        </div>
+      </div>
+
+      <hr class="divider">
+
+      <div class="btn-row">
+        <button class="btn-primary" id="btn-save" onclick="saveJobAd()">
+          💾 Save & Build Checklist
+        </button>
+        <button class="btn-secondary" onclick="goBackToUpload()">
+          ← Edit Job Ad
+        </button>
+      </div>
+    </div>
+
+    <div id="section-checklist" class="card hidden">
+      <div class="checklist-header">
+        <div>
+          <div class="card-title">✅ Your Readiness Checklist</div>
+          <div class="card-subtitle">Tick everything you already have — track your readiness score</div>
+        </div>
+        <div class="score-badge">
+          <div class="score-num" id="score-display">0%</div>
+          <div class="score-label">Ready</div>
+        </div>
+      </div>
+
+      <div class="progress-bar-wrap">
+        <div class="progress-bar-fill" id="progress-bar" style="width: 0%"></div>
+      </div>
+
+      <div id="checklist-msg" class="msg"></div>
+
+      <div class="checklist-list" id="checklist-items">
+       
+      </div>
+
+      <div class="btn-row">
+        <button class="btn-gold" onclick="saveChecklist()">
+          💾 Save Progress
+        </button>
+        <button class="btn-secondary" onclick="resetAll()">
+          + Upload Another Job
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+
+    const API = "http://localhost:8080/api";
+
+   
+    let parsedData = null;
+    let savedJobId = null;
+    let checklistId = null;
+    let checklistState = {};
+
+    
+    function getCurrentUser() {
+      const u = localStorage.getItem("currentUser");
+      return u ? JSON.parse(u) : null;
+    }
+
+    
+    const user = getCurrentUser();
+    if (!user) {
+      window.location.href = "login.html";
+    }
+
+    
+    const urlParams = new URLSearchParams(window.location.search);
+    const preloadJobId = urlParams.get("jobId");
+    if (preloadJobId) {
+      loadExistingJob(preloadJobId);
+    }
+
+    async function loadExistingJob(jobId) {
+      try {
+        const res = await fetch(`${API}/jobs/${jobId}`);
+        if (!res.ok) return;
+        const job = await res.json();
+
+        savedJobId = job.id;
+
+        document.getElementById("section-upload").classList.add("hidden");
+        document.getElementById("section-preview").classList.add("hidden");
+        document.getElementById("section-checklist").classList.remove("hidden");
+        setStep(3);
+
+        document.querySelector("#section-checklist .card-title").innerText =
+          `✅ Readiness Checklist — ${job.title} at ${job.company}`;
+
+        await buildChecklist(job);
+
+      } catch (err) {
+        console.error("Failed to load job:", err);
+      }
+    }
+
+    async function parseJobAd() {
+      const title = document.getElementById("job-title").value.trim();
+      const company = document.getElementById("job-company").value.trim();
+      const rawText = document.getElementById("job-rawtext").value.trim();
+
+      if (!title || !company) {
+        showMsg("upload", "Please enter at least a Job Title and Company.", "error");
+        return;
+      }
+
+      if (!rawText) {
+        showMsg("upload", "Please paste the job ad text.", "error");
+        return;
+      }
+
+      const btn = document.getElementById("btn-parse");
+      btn.innerHTML = '<span class="spinner"></span> Extracting...';
+      btn.disabled = true;
+
+      try {
+        const res = await fetch(`${API}/jobs/parse`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ rawText })
+        });
+
+        parsedData = await res.json();
+
+        renderList("preview-requirements", parsedData.requirements);
+        renderList("preview-responsibilities", parsedData.responsibilities);
+        renderList("preview-nicetohave", parsedData.niceToHave);
+
+        document.getElementById("section-upload").classList.add("hidden");
+        document.getElementById("section-preview").classList.remove("hidden");
+        setStep(2);
+
+      } catch (err) {
+        showMsg("upload", "Cannot connect to server. Make sure Spring Boot is running on port 8080.", "error");
+        console.error(err);
+      }
+
+      btn.innerHTML = "✨ Extract & Preview";
+      btn.disabled = false;
+    }
+
+    async function saveJobAd() {
+      const title = document.getElementById("job-title").value.trim();
+      const company = document.getElementById("job-company").value.trim();
+      const location = document.getElementById("job-location").value.trim();
+      const salary = document.getElementById("job-salary").value.trim();
+      const rawText = document.getElementById("job-rawtext").value.trim();
+
+      const btn = document.getElementById("btn-save");
+      btn.innerHTML = '<span class="spinner"></span> Saving...';
+      btn.disabled = true;
+
+      try {
+        const userId = user?.id || 1;
+        const res = await fetch(`${API}/jobs/upload?uploadedByUserId=${userId}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ title, company, location, salary, rawText })
+        });
+
+        if (res.status === 201) {
+          const savedJob = await res.json();
+          savedJobId = savedJob.id;
+
+          await buildChecklist(savedJob);
+
+          document.getElementById("section-preview").classList.add("hidden");
+          document.getElementById("section-checklist").classList.remove("hidden");
+          setStep(3);
+
+        } else {
+          showMsg("preview", "Failed to save job. Try again.", "error");
+        }
+
+      } catch (err) {
+        showMsg("preview", "Cannot connect to server. Make sure Spring Boot is running.", "error");
+        console.error(err);
+      }
+
+      btn.innerHTML = "💾 Save & Build Checklist";
+      btn.disabled = false;
+    }
+
+    async function buildChecklist(job) {
+      try {
+        const userId = user?.id || 1;
+        const res = await fetch(`${API}/checklist?jobId=${job.id}&userId=${userId}`);
+        const checklist = await res.json();
+
+        checklistId = checklist.id;
+
+        try {
+          checklistState = JSON.parse(checklist.checklistState || "{}");
+        } catch {
+          checklistState = {};
+        }
+
+        const requirements = job.requirements
+          ? job.requirements.split("\n").filter(r => r.trim())
+          : [];
+
+        if (requirements.length === 0) {
+          document.getElementById("checklist-items").innerHTML =
+            '<p style="color:#aaa; font-style:italic; font-size:14px;">No requirements were extracted from this job ad. Try adding sections like "Requirements:" to your job ad text.</p>';
+          return;
+        }
+
+        const container = document.getElementById("checklist-items");
+        container.innerHTML = "";
+
+        requirements.forEach((req, i) => {
+          const isTicked = checklistState[req] === true;
+          const item = document.createElement("label");
+          item.className = `checklist-item ${isTicked ? "checked" : ""}`;
+          item.innerHTML = `
+            <input type="checkbox" ${isTicked ? "checked" : ""} onchange="toggleItem(this, '${escapeAttr(req)}')">
+            <span>${req}</span>
+          `;
+          container.appendChild(item);
+        });
+
+        updateScore();
+
+      } catch (err) {
+        console.error("Failed to build checklist:", err);
+      }
+    }
+
+    function toggleItem(checkbox, requirement) {
+      checklistState[requirement] = checkbox.checked;
+      const item = checkbox.closest(".checklist-item");
+      if (checkbox.checked) {
+        item.classList.add("checked");
+      } else {
+        item.classList.remove("checked");
+      }
+      updateScore();
+    }
+
+    function updateScore() {
+      const keys = Object.keys(checklistState);
+      if (keys.length === 0) return;
+
+      const ticked = keys.filter(k => checklistState[k] === true).length;
+      const score = Math.round((ticked / keys.length) * 100);
+
+      document.getElementById("score-display").innerText = `${score}%`;
+      document.getElementById("progress-bar").style.width = `${score}%`;
+    }
+
+    async function saveChecklist() {
+      if (!checklistId) {
+        showMsg("checklist", "No checklist to save yet.", "error");
+        return;
+      }
+
+      try {
+        const stateJson = JSON.stringify(checklistState);
+        const res = await fetch(`${API}/checklist/${checklistId}`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ checklistState: stateJson })
+        });
+
+        if (res.ok) {
+          const updated = await res.json();
+          showMsg("checklist", `✅ Progress saved! Your readiness score: ${updated.readinessScore}%`, "success");
+        } else {
+          showMsg("checklist", "Failed to save. Try again.", "error");
+        }
+
+      } catch (err) {
+        showMsg("checklist", "Cannot connect to server.", "error");
+        console.error(err);
+      }
+    }
+
+
+    function renderList(elementId, text) {
+      const el = document.getElementById(elementId);
+      if (!text || text.trim() === "") {
+        el.innerHTML = '<li class="empty-text">Nothing extracted — make sure your job ad has this section</li>';
+        return;
+      }
+      const items = text.split("\n").filter(l => l.trim());
+      el.innerHTML = items.map(item => `<li>${item.trim()}</li>`).join("");
+    }
+
+    function setStep(num) {
+      for (let i = 1; i <= 3; i++) {
+        const s = document.getElementById(`step-${i}`);
+        s.classList.remove("active", "done");
+        if (i < num) s.classList.add("done");
+        if (i === num) s.classList.add("active");
+      }
+    }
+
+    function showMsg(section, text, type) {
+      const el = document.getElementById(`${section}-msg`);
+      if (!el) return;
+      el.className = `msg ${type}`;
+      el.innerText = text;
+    }
+
+    function goBackToUpload() {
+      document.getElementById("section-preview").classList.add("hidden");
+      document.getElementById("section-upload").classList.remove("hidden");
+      setStep(1);
+    }
+
+    function resetAll() {
+      document.getElementById("section-checklist").classList.add("hidden");
+      document.getElementById("section-upload").classList.remove("hidden");
+      document.getElementById("job-title").value = "";
+      document.getElementById("job-company").value = "";
+      document.getElementById("job-location").value = "";
+      document.getElementById("job-salary").value = "";
+      document.getElementById("job-rawtext").value = "";
+      parsedData = null;
+      savedJobId = null;
+      checklistId = null;
+      checklistState = {};
+      setStep(1);
+    }
+
+    function escapeAttr(str) {
+      return str.replace(/'/g, "\\'").replace(/"/g, "&quot;");
+    }
+
+    function logout() {
+      localStorage.removeItem("userLoggedIn");
+      localStorage.removeItem("currentUser");
+      window.location.href = "login.html";
+    }
+  </script>
+
+</body>
+</html>

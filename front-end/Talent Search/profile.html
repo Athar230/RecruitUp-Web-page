@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>RecruitUp — My Profile</title>
+    <link rel="stylesheet" href="talentsearchpage.css">
+    <link rel="icon" type="image/png" href="skillsredlogo.png">
+</head>
+<body>
+
+    <!-- NAVIGATION BAR -->
+    <header class="navigationbar">
+        <div class="logo">
+            <img src="skillsredlogo.png" alt="logo" class="logo-icon">
+            <span>RecruitUp</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html">Switch User</a></li>
+        </ul>
+    </header>
+
+    <!-- PROFILE HEADER -->
+    <section class="Profile-Header">
+        <div class="profile-info">
+            <h1 id="profile-name">Loading...</h1>
+            <p class="degree" id="profile-degree">Loading...</p>
+            <p class="degree" id="profile-university">Loading...</p>
+            <p class="degree" id="profile-classification">Loading...</p>
+        </div>
+
+        <div class="profile-image-container">
+            <img src="graduatepicture.png"
+                 class="profile-image"
+                 id="profile-image"
+                 alt="Profile Photo">
+            <div class="rank-badge">
+                🏆 #<span id="profile-rank">-</span>
+                <div class="rank-tooltip">
+                    Leaderboard Rank
+                </div>
+            </div>
+            <input type="file"
+                   id="image-upload"
+                   class="image-upload-input"
+                   accept="image/*"
+                   onchange="uploadImage()">
+            <button class="button upload-button"
+                    onclick="document.getElementById('image-upload').click()">
+                Change Photo
+            </button>
+        </div>
+    </section>
+
+    <!-- ABOUT ME -->
+    <section>
+        <h3>About Me</h3>
+        <p id="profile-about">Loading...</p>
+        <textarea id="about-input"
+                  class="about-textarea"
+                  placeholder="Update your about me..."
+                  rows="4">
+        </textarea>
+        <br>
+        <button class="button save-button"
+                onclick="saveAboutMe()">
+            Save About Me
+        </button>
+    </section>
+
+    <!-- CONTACT INFO -->
+    <section>
+        <h3>Contact Info</h3>
+        <p id="profile-phone">Loading...</p>
+        <p id="profile-linkedin">Loading...</p>
+        <input type="text"
+               id="linkedin-input"
+               class="linkedin-input"
+               placeholder="Update LinkedIn URL...">
+        <br>
+        <button class="button save-button"
+                onclick="saveLinkedIn()">
+            Save LinkedIn
+        </button>
+    </section>
+
+    <!-- SKILLS -->
+    <section>
+        <h3>Technical Skills</h3>
+        <div id="skills-container" class="skills-container">
+            Loading...
+        </div>
+        <h5>Add New Skill</h5>
+        <div class="add-work-form">
+            <select id="skill-select" class="linkedin-input">
+                <option value="">Select a skill...</option>
+            </select>
+            <br>
+            <input type="number"
+                   id="skill-proficiency"
+                   class="linkedin-input"
+                   placeholder="Proficiency % (e.g. 85)"
+                   min="1"
+                   max="100">
+            <br>
+            <button class="button save-button"
+                    onclick="addSkill()">
+                Add Skill
+            </button>
+        </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section>
+        <h3>Featured Projects</h3>
+        <div id="projects-container" class="projects-container">
+            Loading...
+        </div>
+    </section>
+
+    <!-- WORK EXPERIENCE -->
+    <section>
+        <h3>Work Experience</h3>
+        <div id="work-container" class="work-container">
+            Loading...
+        </div>
+        <h5>Add New Work Experience</h5>
+        <div class="add-work-form">
+            <input type="text"
+                   id="work-jobtitle"
+                   class="linkedin-input"
+                   placeholder="Job Title e.g. Software Engineer Intern">
+            <br>
+            <input type="text"
+                   id="work-company"
+                   class="linkedin-input"
+                   placeholder="Company e.g. Google">
+            <br>
+            <label class="form-label">Start Date</label>
+            <input type="date"
+                   id="work-startdate"
+                   class="linkedin-input">
+            <br>
+            <label class="form-label">End Date (leave blank if current job)</label>
+            <input type="date"
+                   id="work-enddate"
+                   class="linkedin-input">
+            <br>
+            <textarea id="work-description"
+                      class="about-textarea"
+                      placeholder="Describe your role...">
+            </textarea>
+            <br>
+            <button class="button save-button"
+                    onclick="addWorkExperience()">
+                Add Work Experience
+            </button>
+        </div>
+    </section>
+
+    <!-- script at bottom of body ✅ -->
+    <script src="profile.js"></script>
+</body>
+</html>

@@ -1,0 +1,160 @@
+<!doctype html>
+  <html lang="en">
+    <head>
+      <meta charset="utf-8" />
+      <meta name="viewport" content="width=device-width,initial-scale=1" />
+      <title>Recruiter Resources</title>
+      <link rel="stylesheet" href="Stylesheets/RecruiterResources.css" />
+      <link rel="stylesheet" href="Stylesheets/index.css" />
+    </head> 
+
+    <body class="page-wrapper">
+          <header class="main-header">
+            <div class="header-container">
+              <h1 class="brand">
+                <a href="../src/index.html" class="logo">RecruitUp</a>
+              </h1>
+
+              <nav class="main-nav" role="navigation" aria-label="Main">
+                <ul class="nav-list">
+                  <li><a href="../src/index.html">Home</a></li>
+                  <li><a href="#" class="active" aria-current="page">Challenges</a></li>
+                  <li><a href="/front-end/Leaderboard/src/Features/Leaderboard.html">Skills Leaderboard</a></li>
+                  <li><a href="/front-end/Talent Search/browse.html">Talent Search</a></li>
+                </ul>
+              </nav>
+
+              <div class="header-actions">
+                <button class="btn btn-login" type="button" onclick="login()">Login</button>
+              </div>
+            </div>
+          </header>
+
+          <main class="main-content" id="main">
+            <div class="content-wrapper">
+              <!-- Information above challenge table -->
+              <section class="page-title">
+                <h2 class="title-primary">Challenges</h2>
+                <div class="page-subtitle">
+                  
+                  <p class="title-subtitle">Create challenges for recruiters to attempt or attempt a psychometric tests.</p>
+                  
+                  <button class="btn btn-challenge" type="button" onclick="createChallenge()">Create Challenege</button>
+                </div>
+              </section>
+
+                
+            <div class="filter-wrapper">
+              <section class="filters" aria-label="Challenge filters">
+                
+                <div class="select-container"> 
+                  <select id="challengeFilters" onChange="filterContent()">
+                    <option value="all">All Resources</option>
+                    <option value="challenge">Recruiter Challenges</option>
+                    <option value="psychometric">Psychometric Tests</option>
+                  </select>
+                </div>
+        
+                <div class="select-container"> 
+                  <select id="companyFilters" onChange="tableFilter()">
+                    <option value="all">All Companies</option>
+                    <option value="google">Google</option>
+                    <option value="amazon">Amazon</option>
+                  </select>
+                </div>
+
+                <div class="select-container"> 
+                  <select id="difficultyFilters" onChange="tableFilter()">
+                    <option value="beginner">Beginner</option>
+                    <option value="intermediate">Intermediate</option>
+                    <option value="advanced">Advanced</option>
+                  </select>
+                </div>
+
+                <div id="categoryWrapper" class="select-container hidden"> 
+                  <!-- Dynamically allocated depending on challengeFilters choice -->
+                  <select id="categoryFilters" onChange="tableFilter()"></select>
+                </div>
+              </section>
+              
+                <div class="table-wrapper">
+                    <table class="resource-table" role="table" aria-label="Resource table">
+                      <thead>
+                        <tr>
+                          <th scope="col">Resource</th>
+                          <th scope="col">Company</th>
+                          <th scope="col">Difficulty</th>
+                          <th scope="col">Type</th>
+                        </tr>
+                      </thead>
+
+                      <tbody id="recruiterResources">
+                        <!-- populated with JSON data -->
+                      </tbody>
+                    </table>
+                </div>
+              </div>    
+            </div>
+
+            <div id="createChallenge" class="challengescreen-wrapper">
+              <div class="screen-content">
+                <h2>Create a Challenge</h2>
+
+                <form id="challegeForm">
+                  <label for="resource">Resource:</label><br>
+                  <input type="text" name="resource" id="resource" required><br>
+
+                  <label for="company">Company:</label><br>
+                  <input type="text" name="company" id="company" required><br>
+
+                  <label for="difficulty">Difficulty:</label><br>
+                  <select id="difficulty" name="difficulty" required>
+                    <option value="">*Please choose an option*</option>
+                    <option value="beginner">Beginner</option>
+                    <option value="intermediate">Intermediate</option>
+                    <option value="advanced">Advanced</option>
+                  </select><br>
+
+                  <label for="type">Type:</label><br>
+                  <select id="type" name="type" required>
+                    <option value="">*Please choose an option*</option>
+                    <option value="coding">Coding</option>
+                    <option value="interview">Interview</option>
+                    <option value="critical Thinking">Critical Thinking</option>
+                    <option value="logical">Logical</option>
+                    <option value="abstract">Abstract</option>
+                    <option value="numerical">Numerical</option>
+                  </select><br>
+
+                  <label for="site">Challenge URL:</label><br>
+                  <input type="text" name="site" id="site" required><br>
+
+                  <div class="screen-buttons">
+                    <button type="submit" class="btn btn-challenge">Submit</button>
+                    <button type="button" class="btn btn-challenge" onclick="closeChallenge()">Cancel</button>
+                  </div>
+                
+                </div>
+
+                
+                </form>
+              </div>
+            </div>
+          </main>
+
+          <footer class="main-footer">
+              <div class="footer-container">
+                <nav class="footer-nav" role="navigation" aria-label="Footer">
+                  <a href="#">About</a>
+                  <a href="#">Contact</a>
+                  <a href="#">Privacy Policy </a>
+                  <a href="#">Terms</a>
+                  <a href="#">Decent Work &amp; Economic Growth</a>
+                </nav>
+              </div>
+          </footer>
+
+          <script src="RecruiterResources.js"></script>
+        </body>
+
+</html>

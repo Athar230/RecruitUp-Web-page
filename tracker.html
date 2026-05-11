@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Application Tracker — RecruitUp</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --red: #b53226;
+      --gold: #e4b663;
+      --dark: #1a1a1a;
+      --light: #fafafa;
+      --border: #ebebeb;
+      --applied: #3b82f6;
+      --reviewing: #f59e0b;
+      --interview: #8b5cf6;
+      --offer: #10b981;
+      --rejected: #ef4444;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--light);
+      color: var(--dark);
+    }
+
+    /* ===== NAVBAR ===== */
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 40px;
+      background: white;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      font-family: 'Syne', sans-serif;
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--red);
+      text-decoration: none;
+    }
+
+    .nav-links a {
+      margin-left: 24px;
+      text-decoration: none;
+      color: #444;
+      font-weight: 500;
+      font-size: 14px;
+    }
+
+    .nav-links a:hover { color: var(--red); }
+
+    /* ===== PAGE HEADER ===== */
+    .page-header {
+      background: linear-gradient(135deg, #1a1a1a 0%, #2d1a18 100%);
+      padding: 50px 40px;
+      text-align: center;
+    }
+
+    .page-header h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: 38px;
+      font-weight: 800;
+      color: white;
+    }
+
+    .page-header h1 span { color: var(--gold); }
+    .page-header p { color: rgba(255,255,255,0.6); margin-top: 10px; }
+
+    .main {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 40px 24px;
+    }
+
+    .stats-row {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 32px;
+      flex-wrap: wrap;
+    }
+
+    .stat-pill {
+      padding: 10px 20px;
+      border-radius: 99px;
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+      border: 2px solid transparent;
+    }
+
+    .stat-pill:hover { transform: translateY(-1px); }
+    .stat-pill.active { border-color: var(--dark); }
+
+    .stat-pill.all { background: #f0f0f0; color: var(--dark); }
+    .stat-pill.applied { background: #dbeafe; color: var(--applied); }
+    .stat-pill.reviewing { background: #fef3c7; color: #b45309; }
+    .stat-pill.interview { background: #ede9fe; color: var(--interview); }
+    .stat-pill.offer { background: #d1fae5; color: var(--offer); }
+    .stat-pill.rejected { background: #fee2e2; color: var(--rejected); }
+
+    .stat-pill .count {
+      background: white;
+      border-radius: 99px;
+      padding: 2px 8px;
+      font-size: 12px;
+    }
+
+    .apply-card {
+      background: white;
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+      margin-bottom: 28px;
+      border: 1px solid var(--border);
+    }
+
+    .apply-card h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .form-group label {
+      font-size: 12px;
+      font-weight: 600;
+      color: #666;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      padding: 10px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--red);
+    }
+
+    .form-group textarea { min-height: 70px; resize: none; }
+
+    .btn-primary {
+      padding: 12px 28px;
+      background: var(--red);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.2s;
+      margin-top: 8px;
+    }
+
+    .btn-primary:hover { background: #9a2a1f; }
+
+    .section-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .applications-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .app-card {
+      background: white;
+      border-radius: 14px;
+      padding: 20px 24px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--border);
+      transition: all 0.2s;
+      animation: slideIn 0.3s ease;
+    }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .app-card:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.1); }
+    .app-card.APPLIED { border-left-color: var(--applied); }
+    .app-card.REVIEWING { border-left-color: var(--reviewing); }
+    .app-card.INTERVIEW { border-left-color: var(--interview); }
+    .app-card.OFFER { border-left-color: var(--offer); }
+    .app-card.REJECTED { border-left-color: var(--rejected); }
+
+    .app-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 12px;
+    }
+
+    .app-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--dark);
+    }
+
+    .app-company {
+      font-size: 13px;
+      color: #666;
+      margin-top: 3px;
+    }
+
+    .app-location {
+      font-size: 12px;
+      color: #999;
+      margin-top: 2px;
+    }
+
+    .status-badge {
+      padding: 5px 12px;
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .status-badge.APPLIED { background: #dbeafe; color: var(--applied); }
+    .status-badge.REVIEWING { background: #fef3c7; color: #b45309; }
+    .status-badge.INTERVIEW { background: #ede9fe; color: var(--interview); }
+    .status-badge.OFFER { background: #d1fae5; color: var(--offer); }
+    .status-badge.REJECTED { background: #fee2e2; color: var(--rejected); }
+
+    .app-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .app-notes {
+      font-size: 13px;
+      color: #666;
+      font-style: italic;
+      flex: 1;
+    }
+
+    .app-date {
+      font-size: 12px;
+      color: #bbb;
+    }
+
+    .app-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .status-select {
+      padding: 6px 10px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-size: 12px;
+      font-family: 'DM Sans', sans-serif;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .btn-delete {
+      padding: 6px 12px;
+      background: #fee2e2;
+      color: var(--rejected);
+      border: none;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-delete:hover { background: var(--rejected); color: white; }
+
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      color: #aaa;
+    }
+
+    .empty-state .icon { font-size: 48px; margin-bottom: 12px; }
+    .empty-state p { font-size: 15px; }
+
+    .msg {
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      margin-bottom: 14px;
+      display: none;
+    }
+
+    .msg.success { background: #d1fae5; color: #065f46; border: 1px solid #6ee7b7; display: block; }
+    .msg.error { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; display: block; }
+
+    @media (max-width: 600px) {
+      .form-row { grid-template-columns: 1fr; }
+      .nav { padding: 14px 20px; }
+      .stats-row { gap: 8px; }
+    }
+  </style>
+</head>
+<body>
+
+
+  <header class="nav">
+    <a href="index.html" class="logo">RecruitUp</a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="jobupload.html">Readiness Check</a>
+      <a href="tracker.html">My Applications</a>
+      <a href="#" onclick="logout()">Logout</a>
+    </div>
+  </header>
+
+ 
+  <div class="page-header">
+    <h1>Application <span>Tracker</span></h1>
+    <p>Track every job you've applied to — from application to offer</p>
+  </div>
+
+  <div class="main">
+
+    <div class="stats-row" id="stats-row">
+      <div class="stat-pill all active" onclick="filterByStatus('ALL')">
+        All <span class="count" id="count-all">0</span>
+      </div>
+      <div class="stat-pill applied" onclick="filterByStatus('APPLIED')">
+        Applied <span class="count" id="count-applied">0</span>
+      </div>
+      <div class="stat-pill reviewing" onclick="filterByStatus('REVIEWING')">
+        Reviewing <span class="count" id="count-reviewing">0</span>
+      </div>
+      <div class="stat-pill interview" onclick="filterByStatus('INTERVIEW')">
+        Interview <span class="count" id="count-interview">0</span>
+      </div>
+      <div class="stat-pill offer" onclick="filterByStatus('OFFER')">
+        Offer 🎉 <span class="count" id="count-offer">0</span>
+      </div>
+      <div class="stat-pill rejected" onclick="filterByStatus('REJECTED')">
+        Rejected <span class="count" id="count-rejected">0</span>
+      </div>
+    </div>
+
+    <div class="apply-card">
+      <h3>➕ Track a New Application</h3>
+      <div id="apply-msg" class="msg"></div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Job ID *</label>
+          <input type="number" id="apply-jobid" placeholder="e.g. 1 (from the jobs list)">
+        </div>
+        <div class="form-group">
+          <label>Notes (optional)</label>
+          <input type="text" id="apply-notes" placeholder="e.g. Applied via LinkedIn">
+        </div>
+      </div>
+      <button class="btn-primary" onclick="applyToJob()">Track Application</button>
+    </div>
+
+    <div class="section-title">
+      My Applications
+      <span style="font-size:13px; color:#999; font-weight:400;" id="filter-label">Showing all</span>
+    </div>
+
+    <div id="applications-list" class="applications-list">
+      <div class="empty-state">
+        <div class="icon">📋</div>
+        <p>Loading your applications...</p>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    const API = "http://localhost:8080/api";
+    let allApplications = [];
+    let currentFilter = "ALL";
+
+    function getCurrentUser() {
+      const u = localStorage.getItem("currentUser");
+      return u ? JSON.parse(u) : null;
+    }
+
+    const user = getCurrentUser();
+    if (!user) window.location.href = "login.html";
+
+    loadApplications();
+
+  
+    async function loadApplications() {
+      try {
+        const res = await fetch(`${API}/applications/user/${user.id}`);
+        allApplications = await res.json();
+        updateStats();
+        renderApplications(allApplications);
+      } catch (err) {
+        document.getElementById("applications-list").innerHTML = `
+          <div class="empty-state">
+            <div class="icon">⚠️</div>
+            <p>Cannot connect to server. Make sure Spring Boot is running.</p>
+          </div>`;
+      }
+    }
+
+    async function applyToJob() {
+      const jobId = document.getElementById("apply-jobid").value.trim();
+      const notes = document.getElementById("apply-notes").value.trim();
+
+      if (!jobId) {
+        showMsg("apply", "Please enter a Job ID.", "error");
+        return;
+      }
+
+      try {
+        const res = await fetch(`${API}/applications`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            userId: user.id,
+            jobId: parseInt(jobId),
+            notes: notes
+          })
+        });
+
+        const data = await res.json();
+
+        if (res.status === 201) {
+          showMsg("apply", "✅ Application tracked successfully!", "success");
+          document.getElementById("apply-jobid").value = "";
+          document.getElementById("apply-notes").value = "";
+          loadApplications();
+        } else {
+          showMsg("apply", data.error || "Failed to track application.", "error");
+        }
+
+      } catch (err) {
+        showMsg("apply", "Cannot connect to server.", "error");
+      }
+    }
+
+    async function updateStatus(applicationId, newStatus) {
+      try {
+        const res = await fetch(`${API}/applications/${applicationId}/status`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ status: newStatus })
+        });
+
+        if (res.ok) {
+          loadApplications();
+        }
+      } catch (err) {
+        console.error("Failed to update status:", err);
+      }
+    }
+
+    async function deleteApplication(applicationId) {
+      if (!confirm("Withdraw this application?")) return;
+
+      try {
+        const res = await fetch(`${API}/applications/${applicationId}`, {
+          method: "DELETE"
+        });
+
+        if (res.ok) {
+          loadApplications();
+        }
+      } catch (err) {
+        console.error("Failed to delete:", err);
+      }
+    }
+
+    function filterByStatus(status) {
+      currentFilter = status;
+
+      document.querySelectorAll(".stat-pill").forEach(p => p.classList.remove("active"));
+      event.target.closest(".stat-pill").classList.add("active");
+
+      const label = document.getElementById("filter-label");
+
+      if (status === "ALL") {
+        label.innerText = "Showing all";
+        renderApplications(allApplications);
+      } else {
+        const filtered = allApplications.filter(a => a.status === status);
+        label.innerText = `Showing ${status.toLowerCase()} (${filtered.length})`;
+        renderApplications(filtered);
+      }
+    }
+
+    function renderApplications(apps) {
+      const container = document.getElementById("applications-list");
+
+      if (!apps || apps.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <div class="icon">📋</div>
+            <p>No applications found. Start tracking your applications above!</p>
+          </div>`;
+        return;
+      }
+
+      container.innerHTML = apps.map(app => `
+        <div class="app-card ${app.status}" id="app-${app.id}">
+          <div class="app-top">
+            <div>
+              <div class="app-title">${app.job.title}</div>
+              <div class="app-company">🏢 ${app.job.company}</div>
+              <div class="app-location">📍 ${app.job.location || "Location not specified"}</div>
+            </div>
+            <span class="status-badge ${app.status}">${formatStatus(app.status)}</span>
+          </div>
+          <div class="app-bottom">
+            <div class="app-notes">${app.notes ? '📝 ' + app.notes : ''}</div>
+            <div class="app-date">Applied: ${formatDate(app.appliedAt)}</div>
+            <div class="app-actions">
+              <select class="status-select" onchange="updateStatus(${app.id}, this.value)">
+                <option value="APPLIED" ${app.status === 'APPLIED' ? 'selected' : ''}>Applied</option>
+                <option value="REVIEWING" ${app.status === 'REVIEWING' ? 'selected' : ''}>Reviewing</option>
+                <option value="INTERVIEW" ${app.status === 'INTERVIEW' ? 'selected' : ''}>Interview</option>
+                <option value="OFFER" ${app.status === 'OFFER' ? 'selected' : ''}>Offer</option>
+                <option value="REJECTED" ${app.status === 'REJECTED' ? 'selected' : ''}>Rejected</option>
+              </select>
+              <button class="btn-delete" onclick="deleteApplication(${app.id})">Withdraw</button>
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function updateStats() {
+      const counts = { APPLIED: 0, REVIEWING: 0, INTERVIEW: 0, OFFER: 0, REJECTED: 0 };
+      allApplications.forEach(a => {
+        if (counts[a.status] !== undefined) counts[a.status]++;
+      });
+
+      document.getElementById("count-all").innerText = allApplications.length;
+      document.getElementById("count-applied").innerText = counts.APPLIED;
+      document.getElementById("count-reviewing").innerText = counts.REVIEWING;
+      document.getElementById("count-interview").innerText = counts.INTERVIEW;
+      document.getElementById("count-offer").innerText = counts.OFFER;
+      document.getElementById("count-rejected").innerText = counts.REJECTED;
+    }
+    
+    function formatStatus(status) {
+      const map = {
+        APPLIED: "✉️ Applied",
+        REVIEWING: "👀 Reviewing",
+        INTERVIEW: "🎤 Interview",
+        OFFER: "🎉 Offer!",
+        REJECTED: "❌ Rejected"
+      };
+      return map[status] || status;
+    }
+
+    function formatDate(dateStr) {
+      if (!dateStr) return "";
+      const d = new Date(dateStr);
+      return d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+    }
+
+    function showMsg(section, text, type) {
+      const el = document.getElementById(`${section}-msg`);
+      if (!el) return;
+      el.className = `msg ${type}`;
+      el.innerText = text;
+      setTimeout(() => { el.className = "msg"; }, 4000);
+    }
+
+    function logout() {
+      localStorage.removeItem("userLoggedIn");
+      localStorage.removeItem("currentUser");
+      window.location.href = "login.html";
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,99 @@
+[
+  {
+    "resource": "Frontend Coding Challenge",
+    "company": "Google",
+    "difficulty": "Advanced",
+    "type": "Coding",
+    "category": "Challenge",
+	  "site":"site1"
+  },
+  {
+    "resource": "Data Structures Coding Challenge",
+    "company": "Amazon",
+    "difficulty": "Advanced",
+    "type": "Coding",
+    "category": "Challenge",
+	  "site":"site2"
+  },
+  {
+    "resource": "Technical Interview Simulation",
+    "company": "Google",
+    "difficulty": "Beginner",
+    "type": "Interview",
+    "category": "Challenge",
+	  "site":"site3"
+  },
+  
+  {
+    "resource": "Senior Recruiter Interview Challenge",
+    "company": "Amazon",
+    "difficulty": "Advanced",
+    "type": "Interview",
+    "category": "Challenge",
+	  "site":"site4"
+  },
+  {
+    "resource": "Problem-Solving Scenario Test",
+    "company": "Google",
+    "difficulty": "Intermediate",
+    "type": "Critical",
+    "category": "Challenge",
+	  "site":"site5"
+  },
+  {
+    "resource": "Candidate Evaluation Case Study",
+    "company": "Amazon",
+    "difficulty": "Beginner",
+    "type": "Critical",
+    "category": "Challenge",
+	  "site":"site6"
+  },
+  {
+    "resource": "Logical Reasoning Assessment",
+    "company": "Google",
+    "difficulty": "Beginner",
+    "type": "Logical",
+    "category": "Psychometric",
+	  "site":"site7"
+  },
+  {
+    "resource": "Advanced Logic Test",
+    "company": "Amazon",
+    "difficulty": "Advanced",
+    "type": "Logical",
+    "category": "Psychometric",
+	  "site":"site8"
+  },
+  {
+    "resource": "Abstract Pattern Recognition Test",
+    "company": "Google",
+    "difficulty": "Intermediate",
+    "type": "Abstract",
+    "category": "Psychometric",
+	  "site":"site9"
+  },
+  {
+    "resource": "Abstract Reasoning Assessment",
+    "company": "Amazon",
+    "difficulty": "Advanced",
+    "type": "Abstract",
+    "category": "Psychometric",
+    "site":"site10"
+  },
+  {
+    "resource": "Numerical Aptitude Test",
+    "company": "Google",
+    "difficulty": "Beginner",
+    "type": "Numerical",
+    "category": "Psychometric",
+	  "site":"site11"
+  },
+  {
+    "resource": "Data Interpretation Test",
+    "company": "Amazon",
+    "difficulty": "Intermediate",
+    "type": "Numerical",
+    "category": "Psychometric",
+	  "site":"site12"
+  }
+]

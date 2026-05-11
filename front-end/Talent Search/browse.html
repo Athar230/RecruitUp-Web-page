@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>RecruitUp — Browse Graduates</title>
+    <link rel="stylesheet" href="talentsearchpage.css">
+    <link rel="icon" type="image/png" href="skillsredlogo.png">
+</head>
+<body>
+
+    <!-- NAVIGATION BAR -->
+    <header class="navigationbar">
+        <div class="logo">
+            <img src="skillsredlogo.png" alt="logo" class="logo-icon">
+            <span>RecruitUp</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html">Switch User</a></li>
+        </ul>
+    </header>
+
+    <!-- RECRUITER WELCOME -->
+    <section class="Profile-Header">
+        <div class="profile-info">
+            <h1 id="recruiter-name">Loading...</h1>
+            <p class="degree">Recruiter Dashboard</p>
+            <p class="degree" id="recruiter-company">Browse and filter graduate profiles</p>
+        </div>
+    </section>
+
+    <!-- FILTER SECTION -->
+    <section>
+        <h3>Filter Graduates</h3>
+
+        <div style="margin-left:40px; margin-top:20px;">
+
+            <!-- Filter by degree -->  <!--dropdown box-->
+            <select id="filter-degree" class="linkedin-input"  
+                    style="width:250px; margin-right:10px;">
+                <option value="">All Degrees</option>
+                <option value="Computer Science">Computer Science</option>
+                <option value="Software Engineering">Software Engineering</option>
+                <option value="Data Science">Data Science</option>
+            </select>
+
+            <!-- Filter by university -->
+            <select id="filter-university" class="linkedin-input"
+                    style="width:250px; margin-right:10px;">
+                <option value="">All Universities</option>
+                <option value="Brunel University">Brunel University</option>
+                <option value="King's College London">King's College London</option>
+                <option value="University of Manchester">University of Manchester</option>
+                <option value="University of Birmingham">University of Birmingham</option>
+            </select>
+
+            <!-- Filter by classification -->
+            <select id="filter-classification" class="linkedin-input"
+                    style="width:250px; margin-right:10px;">
+                <option value="">All Classifications</option>
+                <option value="First Class">First Class</option>
+                <option value="2:1">2:1</option>
+                <option value="2:2">2:2</option>
+            </select>
+
+            <br><br>
+
+            <!-- Filter buttons -->
+            <button class="button save-button"
+                    onclick="applyFilters()">
+                Apply Filters
+            </button>
+
+            <button class="button save-button"
+                    onclick="loadAllProfiles()"
+                    style="margin-left:10px; background:#555;">
+                Clear Filters
+            </button>
+
+            <button class="button save-button"
+                    onclick="loadLeaderboard()"
+                    style="margin-left:10px;">
+                View Leaderboard
+            </button>
+        </div>
+    </section>
+
+    <!-- RESULTS COUNT -->
+    <p id="results-count" style="margin-left:40px; 
+       color:#888; margin-top:10px;">
+    </p>
+
+    <!-- PROFILES GRID -->
+    <section>
+        <div id="profiles-container"
+             style="margin:20px 40px;">
+            Loading...
+        </div>
+    </section>
+
+    <script src="browse.js"></script>
+</body>
+</html>
