@@ -192,6 +192,30 @@ The application’s database-initialisation profile can populate development dat
 
 Because the database is held in memory, its data is reset when the application stops.
 
+## JWT Configuration
+
+The backend requires a JWT signing secret to be supplied through the environment. Do not commit this value to source control.
+
+Generate a development secret, for example:
+
+```bash
+openssl rand -base64 32
+```
+
+Set the generated value before starting the backend:
+
+```bash
+export JWT_SECRET="replace-with-your-generated-secret"
+```
+
+On PowerShell:
+
+```powershell
+$env:JWT_SECRET="replace-with-your-generated-secret"
+```
+
+Token lifetime defaults to 28,800 seconds and can optionally be changed with `JWT_EXPIRATION_SECONDS`.
+
 ## Running the Frontend
 
 The leaderboard frontend is located at:
